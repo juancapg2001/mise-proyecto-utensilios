@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mise, mesa de trabajo</title>
+<meta name="description" content="Mesa de trabajo del grupo: paquetes .zip del proyecto Mise y herramientas de IA que podemos usar, con coste, uso y precauciones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--azulejo:#EEF1F0;--panel:#F8FAF9;--texto:#1B2428;--suave:#4A5A60;--acero:#C5CED0;--acero-alto:#E3E9EA;--acero-borde:#9AA8AB;--acento:#B3174F;--sobre-acento:#fff;--acento-papel:#B3174F;--cinta:#EADCA6;--tinta-cinta:#2A2411;--papel:#FBFAF6;--tinta-papel:#1B2428;--suave-papel:#4A5A60;--linea-papel:#9AA6A8;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M0 .5H96M0 48.5H96M.5 0V48M48.5 48V96' stroke='%231B2428' stroke-opacity='.09' fill='none'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root{--azulejo:#14191B;--panel:#1B2326;--texto:#E6ECEB;--suave:#A9B7BB;--acero:#2B3539;--acero-alto:#3A474C;--acero-borde:#51626A;--acento:#E85A86;--sobre-acento:#14191B;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M0 .5H96M0 48.5H96M.5 0V48M48.5 48V96' stroke='%23E6ECEB' stroke-opacity='.06' fill='none'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--azulejo) var(--tile);color:var(--texto);font:400 1.0625rem/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:100%}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+a{color:var(--acento)}
+button{font:inherit;font-stretch:100%}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<style>
+.salto{position:absolute;left:-999px;top:0;background:var(--texto);color:var(--azulejo);padding:.7rem 1rem;z-index:10;font-weight:700}
+.salto:focus{left:1rem;top:1rem}
+.riel{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 2rem;padding:.7rem clamp(1rem,4vw,3rem);background:linear-gradient(var(--acero-alto),var(--acero));border-bottom:3px solid var(--acero-borde);box-shadow:0 5px 0 rgba(27,36,40,.08)}
+.marca{display:flex;align-items:center;gap:.7rem;color:var(--texto);text-decoration:none;min-height:44px}
+.marca svg{width:3.4rem;height:auto;display:block}
+.marca .emb-o{display:none}
+@media (prefers-color-scheme:dark){.marca .emb-c{display:none}.marca .emb-o{display:block}}
+.marca b{font-weight:900;font-stretch:62%;font-size:2.2rem;line-height:1;letter-spacing:.01em}
+.riel nav{display:flex;flex-wrap:wrap;gap:.2rem .4rem;margin-left:auto}
+.riel nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;color:var(--texto);font-weight:700;text-decoration:none;border-radius:4px}
+.riel nav a:hover{background:var(--azulejo);box-shadow:inset 0 -3px 0 var(--acento)}
+</style>
+<header class="riel">
+  <a class="marca" href="#inicio" aria-label="Mise, mesa de trabajo. Ir al inicio">
+    <span aria-hidden="true"><svg class="emb-c" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-104 -76 915 786.7857142857142"><path d="M-44,0H69.6V96A56.8,56.8 0 0 1 -44,96Z" fill="#B3174F" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M69.6,0H183.1V96A56.8,56.8 0 0 1 69.6,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M183.1,0H296.7V96A56.8,56.8 0 0 1 183.1,96Z" fill="#B3174F" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M296.7,0H410.3V96A56.8,56.8 0 0 1 296.7,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M410.3,0H523.9V96A56.8,56.8 0 0 1 410.3,96Z" fill="#B3174F" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M523.9,0H637.4V96A56.8,56.8 0 0 1 523.9,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M637.4,0H751V96A56.8,56.8 0 0 1 637.4,96Z" fill="#B3174F" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><rect x="-52" y="-16" width="811" height="20" rx="8" fill="#2B1A17"/><g transform="translate(0,190.8)"><path d="M0,460V204A204,204 0 0 1 353.5,65.2A204,204 0 0 1 707,204V460H598V204A95,95 0 0 0 408,204V460H299V204A95,95 0 0 0 109,204V460H0Z" fill="#2B1A17"/><path d="M143,460V204A61,61 0 0 1 265,204V460Z" fill="#B3174F"/></g></svg><svg class="emb-o" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-104 -76 915 786.7857142857142"><path d="M-44,0H69.6V96A56.8,56.8 0 0 1 -44,96Z" fill="#E85A86" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M69.6,0H183.1V96A56.8,56.8 0 0 1 69.6,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M183.1,0H296.7V96A56.8,56.8 0 0 1 183.1,96Z" fill="#E85A86" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M296.7,0H410.3V96A56.8,56.8 0 0 1 296.7,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M410.3,0H523.9V96A56.8,56.8 0 0 1 410.3,96Z" fill="#E85A86" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M523.9,0H637.4V96A56.8,56.8 0 0 1 523.9,96Z" fill="#FFF8EE" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><path d="M637.4,0H751V96A56.8,56.8 0 0 1 637.4,96Z" fill="#E85A86" stroke="#2B1A17" stroke-width="7" stroke-linejoin="round"/><rect x="-52" y="-16" width="811" height="20" rx="8" fill="#2B1A17"/><g transform="translate(0,190.8)"><path d="M0,460V204A204,204 0 0 1 353.5,65.2A204,204 0 0 1 707,204V460H598V204A95,95 0 0 0 408,204V460H299V204A95,95 0 0 0 109,204V460H0Z" fill="#F7ECDD"/><path d="M143,460V204A61,61 0 0 1 265,204V460Z" fill="#E85A86"/></g></svg></span>
+    <b>Mise</b>
+  </a>
+  <nav aria-label="Secciones de la página">
+    <a href="#paquetes">Paquetes</a>
+    <a href="#ias">IAs</a>
+    <a href="#normas">Normas de IA</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<style>
+.hero{padding:clamp(2.2rem,7vw,5rem) clamp(1rem,4vw,3rem) clamp(1.6rem,4vw,2.6rem)}
+.hero h1{margin:0;font-weight:900;font-stretch:62%;font-size:clamp(3.8rem,15vw,9.5rem);line-height:.86;letter-spacing:-.005em}
+.hero p{max-width:34ch;margin:1.1rem 0 0;font-size:1.25rem;color:var(--suave)}
+noscript p{margin:0 clamp(1rem,4vw,3rem);padding:1rem;background:var(--cinta);color:var(--tinta-cinta);font-weight:700}
+</style>
+<section class="hero" id="inicio">
+  <h1>Mesa de trabajo</h1>
+  <p>Los paquetes del proyecto y las IAs que podemos usar, en un solo sitio.</p>
+</section>
+<noscript><p>Esta página necesita JavaScript para mostrar los paquetes y las herramientas.</p></noscript>
+
+<style>
+.seccion{padding:clamp(1.8rem,5vw,3.2rem) clamp(1rem,4vw,3rem)}
+.seccion>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;padding-bottom:.7rem;margin-bottom:1.6rem;border-bottom:8px solid var(--acero-borde);box-shadow:0 4px 0 rgba(27,36,40,.07)}
+.seccion h2{margin:0;font-weight:850;font-stretch:68%;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1}
+.intro{margin:0;max-width:62ch;color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:0 1.1rem;border:2px solid var(--texto);border-radius:6px;background:transparent;color:var(--texto);font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 var(--texto)}
+.btn:hover{background:var(--acero)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--texto)}
+.btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.btn-fuerte{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn-fuerte:hover{background:var(--acento);filter:brightness(1.08)}
+.btn-peligro{border-color:var(--acento);color:var(--acento);box-shadow:0 3px 0 var(--acento)}
+.estado{min-height:1.6em;margin:.4rem 0 1rem;font-weight:600}
+.estado:empty{margin:0;min-height:0}
+</style>
+
+<style>
+.panes{list-style:none;margin:0;padding:0 0 .5rem;align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr));gap:2.4rem 2rem}
+.pan{position:relative;background:var(--panel);border:2px solid var(--acero-borde);border-radius:14px;box-shadow:0 6px 0 var(--acero-borde);padding:0 1.2rem 1.2rem}
+.pan::before{content:"";display:block;height:18px;margin:0 -1.2rem;border-radius:12px 12px 0 0;background:linear-gradient(var(--acero-alto),var(--acero));border-bottom:2px solid var(--acero-borde)}
+.cinta{display:inline-block;max-width:calc(100% + .4rem);margin:-16px 0 1.05rem -.6rem;padding:.25rem 1.1rem .15rem;position:relative;background:var(--cinta);color:var(--tinta-cinta);font:400 1.45rem/1.2 "Patrick Hand","Segoe Print","Comic Sans MS",cursive;overflow-wrap:anywhere;transform:rotate(-1.4deg);clip-path:polygon(0 0,2% 14%,0 30%,2% 46%,0 62%,2% 80%,0 100%,100% 100%,98% 84%,100% 68%,98% 50%,100% 32%,98% 15%,100% 0)}
+.pan h3{margin:0;font-weight:inherit}
+.meta{margin:0 0 .9rem;color:var(--suave);font-size:.95rem}
+.tira{list-style:none;margin:0 0 1rem;padding:0;display:flex;gap:.45rem;flex-wrap:wrap}
+.placa{width:3.6rem;height:3.6rem;display:grid;place-items:center;padding:.3rem;background:#FBFAF6;border:1px solid #9AA6A8;border-radius:3px}
+.placa.oscura{background:#2B1A17}
+.placa img{width:100%;height:100%;object-fit:contain;display:block}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem}
+.archivos{list-style:none;margin:1.1rem 0 0;padding:0;border-top:2px solid var(--acero-borde)}
+.archivos[hidden]{display:none}
+.como{margin:1.6rem 0 0;max-width:62ch}
+.como summary{display:flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.como ol{margin:.2rem 0 0;padding-left:1.4rem;color:var(--suave)}
+.como li{padding:.15rem 0}
+.como code{padding:.05rem .35rem;background:var(--panel);border:1px solid var(--acero-borde);border-radius:3px;font:400 .9em ui-monospace,Consolas,monospace;color:var(--texto)}
+.fila{padding:.55rem 0;border-bottom:1px solid var(--acero-borde)}
+.fila-cab{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .7rem;align-items:center}
+.mini{width:2.4rem;height:2.4rem;display:grid;place-items:center;background:#FBFAF6;border:1px solid #9AA6A8;border-radius:3px;overflow:hidden;font-size:.7rem;color:#4A5A60;font-weight:700}
+.mini.oscura{background:#2B1A17}
+.mini img{width:90%;height:90%;object-fit:contain;display:block}
+.ruta{font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.tam{display:block;font-weight:400;font-size:.85rem;color:var(--suave)}
+.fila-acc{grid-column:2;display:flex;flex-wrap:wrap;gap:.4rem}
+.fila-acc .btn{min-height:44px;padding:0 .8rem;font-size:.95rem;box-shadow:0 2px 0 var(--texto)}
+.vista{grid-column:1/-1;margin-top:.5rem}
+.vista[hidden]{display:none}
+.vista img{max-width:100%;max-height:18rem;display:block;padding:.6rem;background:#FBFAF6;border:1px solid #9AA6A8;border-radius:3px}
+.vista img.oscura{background:#2B1A17}
+.vista pre{margin:0;padding:.7rem .9rem;max-height:18rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--azulejo);border:1px solid var(--acero-borde);border-radius:3px;font:400 .9rem/1.45 ui-monospace,Consolas,monospace}
+.vacio{padding:1.6rem;border:2px dashed var(--acero-borde);border-radius:10px;max-width:46ch;font-weight:600}
+.vacio[hidden]{display:none}
+</style>
+<section class="seccion" id="paquetes" aria-labelledby="t-paquetes">
+  <header>
+    <h2 id="t-paquetes">Paquetes</h2>
+    <p class="intro">Los .zip de la carpeta paquetes de esta web. Cada uno se abre aquí para ver qué lleva, y se descarga entero.</p>
+  </header>
+  <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  <p class="vacio" id="vacio" hidden>Todavía no hay paquetes.</p>
+  <ul class="panes" id="panes" aria-label="Paquetes disponibles"></ul>
+  <details class="como">
+    <summary>Cómo añadir un paquete</summary>
+    <ol>
+      <li>Copia el .zip a la carpeta <code>paquetes</code> de la web.</li>
+      <li>Añade su nombre a <code>paquetes/lista.json</code>, entre comillas y separado por comas.</li>
+      <li>Vuelve a subir la carpeta a Netlify, o haz push si la tenéis conectada a GitHub.</li>
+    </ol>
+  </details>
+</section>
+
+<style>
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .6rem}
+.chip{min-height:44px;padding:0 1rem;border:2px solid var(--acero-borde);border-radius:6px;background:linear-gradient(var(--acero-alto),var(--acero));color:var(--texto);font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--texto);border-color:var(--texto);color:var(--azulejo)}
+.riel-ias{position:relative;margin-top:2.4rem;padding-top:1.4rem}
+.riel-ias::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;border-radius:6px;background:linear-gradient(var(--acero-alto),var(--acero) 60%,var(--acero-borde));box-shadow:0 3px 0 rgba(27,36,40,.12)}
+.tickets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20.5rem),1fr));gap:2.4rem 1.6rem;align-items:start}
+.ticket{position:relative;padding:1.3rem 1.2rem 2rem;background:var(--papel);color:var(--tinta-papel);border-radius:3px 3px 0 0;filter:drop-shadow(0 2px 0 rgba(27,36,40,.25))}
+.ticket[hidden]{display:none}
+.ticket::before{content:"";position:absolute;top:-1.15rem;left:1.3rem;width:2.2rem;height:1.3rem;border:2px solid var(--acero-borde);border-radius:3px;background:linear-gradient(var(--acero-alto),var(--acero))}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,var(--papel) 5px,transparent 0) 0 0/12px 10px repeat-x,linear-gradient(225deg,var(--papel) 5px,transparent 0) 0 0/12px 10px repeat-x}
+.sello{display:inline-block;margin:0 0 .5rem;padding:.1rem .55rem;border:2px solid var(--acento-papel);border-radius:3px;color:var(--acento-papel);font-weight:800;font-stretch:80%;font-size:.95rem;transform:rotate(-2.5deg)}
+.ticket h3{margin:0;font-weight:850;font-stretch:68%;font-size:2rem;line-height:1.05}
+.ticket .que{margin:.4rem 0 .8rem;color:var(--suave-papel)}
+.ticket dl{margin:0 0 1rem}
+.ticket dl>div{display:grid;grid-template-columns:5rem 1fr;gap:.6rem;padding:.55rem 0;border-top:2px dashed var(--linea-papel)}
+.ticket dt{font-weight:850;font-stretch:72%;font-size:1.1rem;line-height:1.3}
+.ticket dd{margin:0}
+.enlaces{display:flex;flex-wrap:wrap;gap:.5rem}
+.ticket .btn{color:var(--tinta-papel);border-color:var(--tinta-papel);box-shadow:0 3px 0 var(--tinta-papel)}
+.ticket .btn:hover{background:var(--cinta)}
+</style>
+<section class="seccion" id="ias" aria-labelledby="t-ias">
+  <header>
+    <h2 id="t-ias">IAs para el proyecto</h2>
+    <p class="intro">Herramientas que encajan con lo que pide el enunciado, ordenadas por la fase en la que ayudan. Cada una dice lo que cuesta y dónde tener cuidado.</p>
+  </header>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por fase del proyecto"></div>
+  <p class="estado" id="estado-ias" role="status" aria-live="polite"></p>
+  <div class="riel-ias">
+    <ul class="tickets" id="tickets" aria-label="Herramientas de IA"></ul>
+  </div>
+</section>
+
+<style>
+.cartel{max-width:68rem;background:var(--papel);color:var(--tinta-papel);border:2px solid var(--acero-borde);border-radius:4px;box-shadow:0 6px 0 var(--acero-borde)}
+.cartel>header{padding:.8rem 1.4rem;background:var(--acento-papel);color:#fff;font-weight:850;font-stretch:68%;font-size:1.8rem;line-height:1.1}
+.cartel-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem 2.5rem;padding:1.4rem}
+.cartel h3{margin:0 0 .6rem;font-weight:850;font-stretch:72%;font-size:1.45rem}
+.cartel ul{list-style:none;margin:0;padding:0}
+.cartel li{position:relative;padding:0 0 .8rem 1.5rem}
+.cartel li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;background:var(--acento-papel)}
+.cartel .a-parte{margin:.4rem 0 0;color:var(--suave-papel);font-size:.95rem}
+.plantilla{margin:0 0 .8rem;padding:1rem 1.1rem;white-space:pre-wrap;background:#fff;border:2px dashed var(--linea-papel);border-radius:3px;font:400 1rem/1.9 Archivo,system-ui,sans-serif}
+.cartel .btn{color:var(--tinta-papel);border-color:var(--tinta-papel);box-shadow:0 3px 0 var(--tinta-papel)}
+.cartel .btn:hover{background:var(--cinta)}
+.cartel .estado{margin:.6rem 0 0;color:var(--tinta-papel)}
+</style>
+<section class="seccion" id="normas" aria-labelledby="t-normas">
+  <header>
+    <h2 id="t-normas">Normas de IA del enunciado</h2>
+    <p class="intro">El enunciado deja usar IA y código abierto de terceros. A cambio pide tres cosas, y conviene tenerlas claras antes de la primera entrega.</p>
+  </header>
+  <article class="cartel">
+    <header>Si usamos IA, esto es lo que nos toca hacer</header>
+    <div class="cartel-cuerpo">
+      <div>
+        <h3>Las tres condiciones</h3>
+        <ul>
+          <li><strong>Declarar el uso.</strong> En la memoria se cuenta para qué se usó cada herramienta.</li>
+          <li><strong>Respetar las licencias.</strong> Vale para el código de terceros y para los modelos.</li>
+          <li><strong>Responder del resultado.</strong> El grupo es responsable del código que entrega, y en la defensa se comprueba que cada persona entiende el suyo.</li>
+        </ul>
+        <h3>Dónde se nota</h3>
+        <ul>
+          <li>La Entrega 1 incluye una declaración de uso previsto de herramientas de IA.</li>
+          <li>La memoria final tiene una sección con el uso declarado.</li>
+          <li>El seguimiento puntúa la autonomía y el uso responsable de la IA, y también la revisión del código de otras personas.</li>
+        </ul>
+        <p class="a-parte">Tampoco se pegan en ninguna IA claves, contraseñas ni datos de personas reales: el enunciado pide datos sintéticos y secretos fuera del repositorio.</p>
+      </div>
+      <div>
+        <h3>Plantilla para la declaración</h3>
+        <pre class="plantilla" id="plantilla" tabindex="0" aria-label="Plantilla de declaración, texto que se puede copiar">Declaración de uso de herramientas de IA
+
+Herramienta:
+Para qué la hemos usado:
+Qué hemos comprobado a mano:
+Licencias:
+Quién ha revisado el resultado:</pre>
+        <button class="btn" type="button" id="copiar">Copiar plantilla</button>
+        <p class="estado" id="estado-copia" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </article>
+</section>
+
+</main>
+
+<style>
+.pie{margin:2rem 0 0;padding:1.6rem clamp(1rem,4vw,3rem) 2.4rem;border-top:8px solid var(--acero-borde);color:var(--suave);font-size:.95rem}
+.pie p{margin:0;max-width:70ch}
+</style>
+<footer class="pie">
+  <p>Los datos de planes y límites se recogieron el 10 de diciembre de 2026. Cambian a menudo: confirma en la web de cada herramienta antes de apuntarte.</p>
+</footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- utilidades ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+function h(tag,attrs,kids){
+  var e=document.createElement(tag);
+  if(attrs)for(var k in attrs){
+    if(k==="text")e.textContent=attrs[k];
+    else if(k==="class")e.className=attrs[k];
+    else if(attrs[k]===true)e.setAttribute(k,"");
+    else if(attrs[k]!==false&&attrs[k]!=null)e.setAttribute(k,attrs[k]);
+  }
+  (kids||[]).forEach(function(c){if(c)e.appendChild(c)});
+  return e;
+}
+function esperar(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var nf=new Intl.NumberFormat("es",{maximumFractionDigits:1});
+function tam(b){return b<1024?b+" B":b<1048576?nf.format(b/1024)+" KB":nf.format(b/1048576)+" MB"}
+function fecha(ts){
+  var d=new Date(ts),o={day:"numeric",month:"long"};
+  if(d.getFullYear()!==new Date().getFullYear())o.year="numeric";
+  return d.toLocaleDateString("es",o);
+}
+function ext(p){var m=/\.([A-Za-z0-9]+)$/.exec(p);return m?m[1].toLowerCase():""}
+function base(p){return p.split("/").pop()}
+function nombreSeguro(n){return (n||"paquete").replace(/[^\p{L}\p{N} ._-]+/gu,"-").slice(0,100)||"paquete"}
+var ID_OK=/^[0-9a-f]{32}$/;
+
+/* ---------- herramientas de IA ---------- */
+var FASES=[
+  {id:"entender",t:"Entender y escribir"},
+  {id:"disenar",t:"Diseñar"},
+  {id:"programar",t:"Programar"},
+  {id:"revisar",t:"Revisar"},
+  {id:"local",t:"En tu ordenador"}
+];
+var IAS=[
+ {n:"NotebookLM",f:"entender",
+  que:"Responde solo con lo que hay en tus fuentes y enseña de dónde sale cada dato.",
+  para:"Subir el PDF del enunciado y preguntarle qué exige cada entrega, o subir vuestras actas y apuntes.",
+  coste:"Gratis con límites: 100 cuadernos, 50 fuentes por cuaderno y 50 preguntas al día.",
+  ojo:"Comprueba cada respuesta en el PDF antes de apuntarla. No subas datos de personas reales.",
+  l:[["Abrir NotebookLM","https://notebooklm.google.com"]]},
+ {n:"ChatGPT, Claude y Gemini",f:"entender",
+  que:"Chats de uso general para pensar en voz alta, redactar y explicar.",
+  para:"Sacar ideas, revisar el borrador de la propuesta de la Entrega 1, entender un error o inventar datos de prueba sintéticos.",
+  coste:"Los tres tienen plan gratuito. Los límites cambian a menudo.",
+  ojo:"No pegues claves, contraseñas ni datos de personas reales. Pide que te expliquen lo que no entiendas: en la defensa te lo preguntan.",
+  l:[["Abrir ChatGPT","https://chatgpt.com"],["Abrir Claude","https://claude.ai"],["Abrir Gemini","https://gemini.google.com"]]},
+ {n:"Google Stitch",f:"disenar",
+  que:"Convierte una descripción o un boceto en pantallas de app móvil y de escritorio.",
+  para:"Probar variantes de las pantallas de Mise y llevarlas a Figma para el prototipo de la Entrega 2.",
+  coste:"Gratis mientras siga en beta dentro de Google Labs, con límites de uso.",
+  ojo:"Los primeros resultados salen genéricos. Dale la paleta y las pantallas de Mise para que se parezca a vuestra app.",
+  l:[["Abrir Stitch","https://stitch.withgoogle.com"]]},
+ {n:"GitHub Copilot Student",f:"programar",
+  que:"Asistente que sugiere y explica código dentro del editor y en GitHub.",
+  para:"Autocompletar, explicar código ajeno y generar pruebas unitarias.",
+  coste:"Gratis para estudiantes verificados. Se verifica con el correo del centro o con un justificante de matrícula.",
+  ojo:"El grupo responde del código que entrega: lee cada sugerencia antes de aceptarla.",
+  l:[["Ver el pack educativo","https://education.github.com/pack"],["Cómo activarlo","https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students"]]},
+ {n:"Gemini en Android Studio",f:"programar",
+  que:"Chat y modo agente dentro de Android Studio.",
+  para:"Ayuda con Compose y Gradle, explicar errores y generar pruebas unitarias.",
+  coste:"Gratis con un modelo ligero y poco contexto. Para tareas grandes hace falta una clave de API.",
+  ojo:"Solo tiene sentido si la app móvil es Android nativa. Las claves de API van fuera del repositorio.",
+  l:[["Ver cómo funciona","https://developer.android.com/studio/gemini/overview"]]},
+ {n:"Cursor",f:"programar",
+  que:"Editor basado en VS Code con chat y edición de varios archivos a la vez.",
+  para:"Refactorizar, preguntar por todo el repositorio y aplicar cambios revisando cada diferencia.",
+  coste:"Tiene plan gratuito. Para estudiantes ha habido ofertas del plan de pago: mira su página antes de contar con ello.",
+  ojo:"Revisa cada cambio antes de aceptarlo: en la defensa cada persona explica su código.",
+  l:[["Ver la página de estudiantes","https://cursor.com/students"]]},
+ {n:"Claude Code",f:"programar",
+  que:"Agente que trabaja en el terminal, en VS Code o en JetBrains: lee el repositorio, edita archivos y ejecuta pruebas.",
+  para:"Tareas de varios pasos, como añadir una pantalla con su prueba o buscar el origen de un fallo.",
+  coste:"De pago: necesita una suscripción de Claude o una cuenta de la consola de Anthropic.",
+  ojo:"Lee cada cambio antes de hacer commit. No le des acceso a carpetas con claves ni datos reales.",
+  l:[["Ver la documentación","https://code.claude.com/docs"]]},
+ {n:"CodeRabbit",f:"revisar",
+  que:"Revisa los pull requests: resume el cambio y comenta líneas concretas.",
+  para:"Tener una primera lectura antes de que otra persona del grupo revise el código.",
+  coste:"Gratis en repositorios públicos. En los privados, el plan gratuito solo resume los pull requests.",
+  ojo:"El enunciado puntúa la revisión de código entre personas. Esta herramienta no la sustituye.",
+  l:[["Abrir CodeRabbit","https://www.coderabbit.ai"]]},
+ {n:"Ollama con modelos abiertos",f:"local",
+  que:"Ejecuta modelos abiertos, como los Qwen Coder, en tu propio ordenador sin enviar el código fuera.",
+  para:"Trabajar con código que no quieres subir a ningún servicio.",
+  coste:"Gratis, pero pide un ordenador potente: sin tarjeta gráfica, los modelos grandes van muy lentos.",
+  ojo:"Cada modelo tiene su licencia. El enunciado pide respetarla y declararla en la memoria.",
+  l:[["Abrir Ollama","https://ollama.com"]]}
+];
+
+(function pintarIAs(){
+  var lista=$("#tickets"),filtros=$("#filtros"),estado=$("#estado-ias");
+  var fase="todas";
+  var nodos=IAS.map(function(ia){
+    var fl=FASES.filter(function(x){return x.id===ia.f})[0];
+    var dl=h("dl",null,[["Para qué",ia.para],["Coste",ia.coste],["Ojo con",ia.ojo]].map(function(par){
+      return h("div",null,[h("dt",{text:par[0]}),h("dd",{text:par[1]})]);
+    }));
+    var enl=h("div",{class:"enlaces"},ia.l.filter(function(x){return /^https:\/\//.test(x[1])}).map(function(x){
+      return h("a",{class:"btn",href:x[1],target:"_blank",rel:"noopener noreferrer",text:x[0]});
+    }));
+    var li=h("li",{class:"ticket"},[
+      h("span",{class:"sello",text:fl.t}),
+      h("h3",{text:ia.n}),
+      h("p",{class:"que",text:ia.que}),
+      dl,enl
+    ]);
+    li.dataset.fase=ia.f;
+    return li;
+  });
+  nodos.forEach(function(n){lista.appendChild(n)});
+  function aplicar(){
+    var n=0;
+    nodos.forEach(function(li){var ok=fase==="todas"||li.dataset.fase===fase;li.hidden=!ok;if(ok)n++});
+    estado.textContent=fase==="todas"?"":"Mostrando "+n+" de "+IAS.length+" herramientas.";
+    chips.forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.fase===fase))});
+  }
+  var chips=[{id:"todas",t:"Todas"}].concat(FASES).map(function(x){
+    var b=h("button",{class:"chip",type:"button",text:x.t,"aria-pressed":"false"});
+    b.dataset.fase=x.id;
+    b.addEventListener("click",function(){fase=x.id;aplicar()});
+    filtros.appendChild(b);
+    return b;
+  });
+  aplicar();
+})();
+
+/* ---------- normas: copiar plantilla ---------- */
+$("#copiar").addEventListener("click",async function(){
+  var s=$("#estado-copia");
+  try{await navigator.clipboard.writeText($("#plantilla").textContent);s.textContent="Plantilla copiada."}
+  catch(e){s.textContent="No se pudo copiar. Selecciona el texto y cópialo a mano."}
+});
+
+/* ---------- paquetes: los .zip de la carpeta paquetes ---------- */
+var TIPOS={png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",svg:"image/svg+xml",mp4:"video/mp4",webm:"video/webm",pdf:"application/pdf",woff2:"font/woff2",woff:"font/woff",ttf:"font/ttf",otf:"font/otf",csv:"text/csv",md:"text/markdown",json:"application/json",txt:"text/plain",css:"text/css",js:"text/javascript",mjs:"text/javascript",html:"text/html",htm:"text/html"};
+var TEXTO={};("csv md json txt css js mjs html htm java kt kts py xml yml yaml sql gradle properties toml ini sh bat cmd ps1 ts tsx jsx vue dart swift cs cpp cc c h hpp go rs php rb scss less sass gitignore gitattributes editorconfig log lock cfg conf pro svelte tsv rst tex").split(" ").forEach(function(x){TEXTO[x]=1});
+var NOMBRES_TXT={license:1,licence:1,readme:1,dockerfile:1,makefile:1,gradlew:1,notice:1,authors:1,changelog:1,copying:1};
+var PREVER_IMG={png:1,jpg:1,jpeg:1,gif:1,webp:1,svg:1};
+function esTexto(p){return !!(TEXTO[ext(p)]||NOMBRES_TXT[base(p).toLowerCase()])}
+function tipoDe(p){var e=ext(p);return (e==="html"||e==="htm")?"text/plain":(TIPOS[e]||"application/octet-stream")}
+function oscuro(p){return /oscuro|crema/i.test(p)}
+
+function limpiarRuta(r){
+  var seg=String(r).replace(/\\/g,"/").replace(/[\u0000-\u001f]/g,"").split("/").filter(function(x){return x!==""&&x!=="."&&x!==".."});
+  return seg.join("/").slice(0,300);
+}
+
+var panes=$("#panes"),vacio=$("#vacio"),estado=$("#estado");
+function decir(t){estado.textContent=t}
+
+function urlBlob(f){
+  if(!f.url)f.url=f.get().then(function(u8){return URL.createObjectURL(new Blob([u8],{type:tipoDe(f.p)}))});
+  return f.url;
+}
+function tamF(f){return f.s==null?"":tam(f.s)}
+
+function miniatura(f,cls){
+  var d=h("span",{class:cls+(oscuro(f.p)?" oscura":"")});
+  if(PREVER_IMG[ext(f.p)]){
+    var im=h("img",{alt:""});d.appendChild(im);
+    urlBlob(f).then(function(u){im.src=u}).catch(function(){im.remove();d.textContent=ext(f.p)});
+  }else d.textContent=ext(f.p)||"txt";
+  return d;
+}
+
+function filaArchivo(f){
+  var e=ext(f.p),texto=esTexto(f.p),prev=PREVER_IMG[e]||texto;
+  var vista=h("div",{class:"vista",hidden:true});
+  var acc=h("div",{class:"fila-acc"});
+  if(prev){
+    var bVer=h("button",{class:"btn",type:"button",text:"Ver","aria-expanded":"false"});
+    bVer.addEventListener("click",async function(){
+      if(bVer.getAttribute("aria-expanded")==="true"){vista.hidden=true;bVer.setAttribute("aria-expanded","false");return}
+      bVer.setAttribute("aria-expanded","true");vista.hidden=false;
+      if(vista.firstChild)return;
+      try{
+        if(PREVER_IMG[e]){
+          vista.appendChild(h("img",{src:await urlBlob(f),alt:"Vista previa de "+base(f.p),class:oscuro(f.p)?"oscura":""}));
+        }else{
+          var t=new TextDecoder("utf-8").decode(await f.get()),corto=t.length>20000;
+          vista.appendChild(h("pre",{text:corto?t.slice(0,20000)+"\n\n… (se muestran los primeros 20 000 caracteres)":t}));
+        }
+      }catch(x){vista.textContent="No se pudo cargar la vista previa."}
+    });
+    acc.appendChild(bVer);
+  }
+  var bd=h("button",{class:"btn",type:"button",text:"Descargar"});
+  bd.setAttribute("aria-label","Descargar "+base(f.p));
+  bd.addEventListener("click",async function(){
+    try{
+      var u=await urlBlob(f),a=h("a",{href:u,download:nombreSeguro(base(f.p))});
+      document.body.appendChild(a);a.click();a.remove();
+      decir("Descargado «"+base(f.p)+"».");
+    }catch(x){decir("No se pudo descargar «"+base(f.p)+"».")}
+  });
+  acc.appendChild(bd);
+  if(texto){
+    var bc=h("button",{class:"btn",type:"button",text:"Copiar"});
+    bc.setAttribute("aria-label","Copiar el contenido de "+base(f.p));
+    bc.addEventListener("click",async function(){
+      try{await navigator.clipboard.writeText(new TextDecoder("utf-8").decode(await f.get()));decir("Contenido de «"+base(f.p)+"» copiado.")}
+      catch(x){decir("No se pudo copiar. Abre «Ver» y selecciona el texto.")}
+    });
+    acc.appendChild(bc);
+  }
+  return h("li",{class:"fila"},[
+    h("div",{class:"fila-cab"},[
+      miniatura(f,"mini"),
+      h("span",{class:"ruta"},[document.createTextNode(f.p),f.s==null?null:h("span",{class:"tam",text:tamF(f)})]),
+      acc
+    ]),
+    vista
+  ]);
+}
+
+var contador=0;
+function tarjeta(pq){
+  var id="arch-"+(++contador);
+  var tira=h("ul",{class:"tira","aria-hidden":"true"});
+  pq.files.filter(function(f){return PREVER_IMG[ext(f.p)]}).slice(0,6).forEach(function(f){tira.appendChild(h("li",null,[miniatura(f,"placa")]))});
+  var lista=h("ul",{class:"archivos",id:id,hidden:true,"aria-label":"Archivos de "+pq.name},pq.files.map(filaArchivo));
+  var bVer=h("button",{class:"btn",type:"button",text:"Ver archivos","aria-expanded":"false","aria-controls":id});
+  bVer.addEventListener("click",function(){
+    var a=lista.hidden;lista.hidden=!a;
+    bVer.setAttribute("aria-expanded",String(a));bVer.textContent=a?"Ocultar archivos":"Ver archivos";
+  });
+  var bDes=h("a",{class:"btn btn-fuerte",href:pq.url,download:pq.zipName,text:"Descargar .zip"});
+  bDes.setAttribute("aria-label","Descargar "+pq.name+" como .zip");
+  return h("li",{class:"pan"},[
+    h("h3",{class:"cinta",text:pq.name}),
+    h("p",{class:"meta",text:pq.files.length+(pq.files.length===1?" archivo, ":" archivos, ")+"el .zip pesa "+tam(pq.zipBytes)}),
+    tira.childNodes.length?tira:null,
+    h("div",{class:"acciones"},[bDes,bVer]),
+    lista
+  ]);
+}
+
+async function abrirZip(nombre){
+  var url="paquetes/"+encodeURIComponent(nombre);
+  var r=await fetch(url,{cache:"no-cache"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  var buf=await r.arrayBuffer();
+  var zip=await JSZip.loadAsync(buf);
+  var files=[];
+  zip.forEach(function(ruta,ent){
+    if(ent.dir)return;
+    var p=limpiarRuta(ruta);if(!p)return;
+    var partes=p.split("/"),n=partes[partes.length-1].toLowerCase();
+    if(partes[0]==="__MACOSX"||n===".ds_store"||n==="thumbs.db")return;
+    var sz=ent._data&&ent._data.uncompressedSize;
+    files.push({p:p,s:typeof sz==="number"?sz:null,get:function(){return ent.async("uint8array")}});
+  });
+  files.sort(function(a,b){return a.p<b.p?-1:1});
+  return {name:nombre.replace(/\.zip$/i,""),zipName:nombre,url:url,zipBytes:buf.byteLength,files:files};
+}
+
+async function iniciar(){
+  if(location.protocol==="file:"){decir("Abre la web desde Netlify o con un servidor local: desde un archivo suelto el navegador no deja leer los paquetes.");return}
+  if(!window.JSZip){decir("No se pudo cargar el lector de .zip. Comprueba que la carpeta vendor se subió junto con la web.");return}
+  decir("Abriendo los paquetes…");
+  var lista;
+  try{
+    var r=await fetch("paquetes/lista.json",{cache:"no-cache"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    lista=await r.json();
+  }catch(e){decir("No se encontró paquetes/lista.json. Comprueba que la carpeta paquetes se subió junto con la web.");return}
+  lista=(Array.isArray(lista)?lista:[]).filter(function(n){return typeof n==="string"&&/^[^\/\\]+\.zip$/i.test(n)});
+  if(!lista.length){decir("");vacio.hidden=false;return}
+  var res=await Promise.allSettled(lista.map(abrirZip)),fallos=[];
+  res.forEach(function(x,i){if(x.status==="fulfilled")panes.appendChild(tarjeta(x.value));else fallos.push(lista[i])});
+  decir(fallos.length?"No se pudo abrir: "+fallos.join(", ")+". Comprueba que el .zip está en la carpeta paquetes y que el nombre coincide con lista.json.":"");
+  vacio.hidden=panes.children.length>0;
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
